@@ -73,67 +73,6 @@ html { background-color: #F3EBDD; }
     line-height: 1.3;
 }
 
-/* Saludo personalizado por invitado (leído desde la URL) */
-.guest-section {
-    text-align: center;
-    background-color: #ffffff;
-    border: 1px solid hsl(var(--gold) / 0.25);
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.06);
-    padding: 2.5rem 1.5rem;
-    width: 100%;
-    max-width: none;
-    margin: 1.5rem auto 0;
-}
-.guest-badge {
-    width: 3rem; height: 3rem;
-    border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 1rem;
-    font-family: 'Bodoni Moda', serif;
-    font-weight: 700; font-size: 1.25rem;
-    color: #fff;
-    background: hsl(var(--brown-dark));
-}
-.guest-title {
-    font-family: 'Great Vibes', cursive;
-    font-size: 3rem;
-    color: hsl(var(--brown));
-    margin-bottom: 0.25rem;
-    font-weight: 700;
-}
-.guest-subtitle {
-    color: hsl(var(--gold-dark));
-    font-size: 0.95rem;
-    margin-bottom: 1.5rem;
-}
-.guest-greeting {
-    display: flex; flex-direction: column; align-items: center;
-    gap: 0.75rem;
-    max-width: 24rem;
-    margin: 0 auto;
-}
-.guest-name {
-    font-family: 'Bodoni Moda', serif;
-    font-weight: 700;
-    font-size: clamp(0.9rem, 2.2vw, 1.05rem);
-    padding: 0.5rem 1.1rem;
-    border-radius: 8px;
-    display: inline-flex;
-    width: auto;
-    color: hsl(var(--foreground));
-}
-/* Colores alternados usando la paleta rojo vino/dorado del sitio */
-.guest-name.color-1 { background: hsl(var(--brown) / 0.1); }
-.guest-name.color-2 { background: hsl(var(--gold-dark) / 0.12); }
-.guest-name.color-3 { background: hsl(var(--brown-dark) / 0.1); }
-.guest-name.color-4 { background: hsl(var(--gold) / 0.14); }
-
-@media (max-width: 480px) {
-    .guest-section { padding: 2rem 1rem; }
-    .guest-title { font-size: 2.4rem; }
-}
-
 /* Modal de Bienvenida */
 .modal-overlay {
     position: fixed;
@@ -1977,17 +1916,6 @@ html, body { background-color: #F3EBDD; }
 }
 
 /* ---------- Invitado ---------- */
-.guest-section {
-    background: #FBF7EF;
-    border: 1px solid rgba(197, 166, 75, 0.4);
-    box-shadow: 0 14px 30px -18px rgba(58, 34, 24, 0.35);
-}
-.guest-badge { background: #5B3324; color: #F3EBDD; box-shadow: 0 0 0 3px rgba(197,166,75,0.35); }
-.guest-title { color: #5B3324; }
-.guest-name.color-1 { background: rgba(164, 98, 62, 0.16); }
-.guest-name.color-2 { background: rgba(214, 189, 145, 0.30); }
-.guest-name.color-3 { background: rgba(216, 185, 180, 0.32); }
-.guest-name.color-4 { background: rgba(196, 160, 120, 0.30); }
 
 /* ---------- Música ---------- */
 .music-button {
@@ -2302,7 +2230,6 @@ body { font-family: 'EB Garamond', Georgia, serif; font-size: 1.15rem; }
 .footer-date { font-family: 'EB Garamond', serif; }
 .modal-title-dark { font-family: 'Bodoni Moda', serif !important; font-weight: 500; }
 .modal-text-dark { font-family: 'EB Garamond', serif; font-size: 1.15rem; }
-.guest-name { font-family: 'Bodoni Moda', serif !important; font-weight: 500 !important; }
 
 /* Acentos otoñales: terracota en detalles pequeños */
 .countdown-label { color: #A0583A !important; }
@@ -2319,7 +2246,7 @@ body { font-family: 'EB Garamond', Georgia, serif; font-size: 1.15rem; }
 .countdown-section,
 .rsvp-section { position: relative; isolation: isolate; }
 .countdown-section::before,
-.rsvp-section::before {
+.rsvp-section::before, .invitado-section::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -2343,7 +2270,7 @@ body { font-family: 'EB Garamond', Georgia, serif; font-size: 1.15rem; }
         left -80px bottom -20px,
         right -60px bottom -10px;
 }
-.rsvp-section::before {
+.rsvp-section::before, .invitado-section::before {
     background-image:
         url("iconos/ramos/tl-e.webp"),
         url("iconos/ramos/tr.webp"),
@@ -2354,7 +2281,7 @@ body { font-family: 'EB Garamond', Georgia, serif; font-size: 1.15rem; }
 }
 @media (max-width: 768px) {
     .countdown-section::before,
-    .rsvp-section::before {
+    .rsvp-section::before, .invitado-section::before {
         background-size: 190px auto, 150px auto, 170px auto, 180px auto, 180px auto, 170px auto;
         background-position:
             left -80px top 10px,
@@ -2380,7 +2307,7 @@ body { font-family: 'EB Garamond', Georgia, serif; font-size: 1.15rem; }
 .party-section::before,
 .content > section.party-section::before,
 .countdown-section::before,
-.rsvp-section::before {
+.rsvp-section::before, .invitado-section::before {
     filter: none !important;
     opacity: 0.32 !important;
 }
@@ -2525,7 +2452,6 @@ body { font-family: 'EB Garamond', Georgia, serif; font-size: 1.15rem; }
 .countdown-section.tono-oscuro .countdown-number { color: #F3EBDD !important; }
 .countdown-section.tono-oscuro .countdown-label { color: #D6BD91 !important; }
 .countdown-section.tono-oscuro .countdown-item:not(:last-child)::after { background-color: rgba(214, 189, 145, 0.45) !important; }
-.countdown-section.tono-oscuro .guest-section { color: #3A2218; }
 
 .calendario {
     max-width: 320px;
@@ -3087,3 +3013,46 @@ body { font-family: 'EB Garamond', Georgia, serif; font-size: 1.15rem; }
 }
 .regalo-medallon img { display: block; width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 480px) { .regalo-medallon { width: 156px; height: 156px; } }
+
+/* Nombre del invitado y confirmación (panel de Invitavale) */
+#iv-confirmar { width: 100%; box-sizing: border-box; }
+#iv-confirmar { --iv-acento: #7A4630; --iv-sobre: #FBF7EF; --iv-suave: #7A5A48; --iv-borde: rgba(122, 70, 48, 0.45); --iv-fondo: #FFFEFA; --iv-titulo: 'Bodoni Moda', serif; order: 3; position: relative; z-index: 3; max-width: 460px; margin: 0 auto; color: #3A2218; }
+#iv-confirmar .iv-h { color: #5B3324; }
+.rsvp-container #iv-confirmar .iv-alt { background: #FFFEFA !important; color: #5B3324 !important; border: 1px solid rgba(122, 70, 48, 0.6) !important; box-shadow: none !important; }
+@media (max-width: 768px) { #iv-confirmar { width: calc(100% - 2.4rem); } }
+/* Espacio para que las flores de abajo no tapen el texto */
+.content > .rsvp-section { padding-bottom: 7rem !important; }
+@media (min-width: 769px) { .content > .countdown-section { padding-bottom: 8.5rem !important; } .content > .events-section, .content > .party-section, .content > .gifts-section { padding-bottom: 8rem !important; } }
+/* La fecha con "noviembre" en una sola línea */
+.fecha-escrita .fe-fecha { font-size: clamp(1.9rem, 8.6vw, 3.4rem) !important; white-space: nowrap; }
+
+/* Sección propia del invitado, antes de confirmar */
+.invitado-section { position: relative; isolation: isolate; width: 100%; max-width: 1100px; margin: 0 auto; box-sizing: border-box; padding: 7.5rem 1.5rem calc(8.5rem + clamp(40px, 11vw, 100px)) !important; text-align: center; }
+.invitado-section[hidden], .section-divider[hidden] { display: none; }
+.content.con-invitado > section.invitado-section { padding: 6.5rem 1.5rem calc(4.4rem + clamp(30px, 6vw, 64px)) !important; }
+.con-invitado > .rsvp-section .section-title, .con-invitado > .rsvp-section .section-subtitle { text-shadow: none !important; }
+/* El sobre es transparente: en el fondo verde va en un círculo crema, como el regalo */
+.con-invitado .rsvp-container .whatsapp-icon { width: 190px !important; height: 190px !important; margin: 0.4rem auto 1.8rem !important; padding: 0 !important; border-radius: 50% !important; background: radial-gradient(circle, #FBF7EF 0%, #F3EBDD 100%) !important; box-shadow: 0 0 0 5px rgba(197, 166, 75, 0.28), 0 12px 26px rgba(0, 0, 0, 0.25) !important; }
+.con-invitado .rsvp-container .theme-icon-img.insp-fijo, .con-invitado .rsvp-container:hover .theme-icon-img.insp-fijo { height: 128px !important; }
+.con-invitado > .rsvp-section { padding-bottom: calc(4rem + clamp(46px, 12vw, 110px)) !important; }
+.con-invitado > .rsvp-section::before { background-image: none !important; }
+.con-invitado > .rsvp-section .section-title { color: #D6BD91 !important; }
+.con-invitado > .rsvp-section .section-subtitle { color: #F3EBDD !important; }
+.con-invitado #iv-confirmar { --iv-acento: #D6BD91; --iv-sobre: #3A2218; --iv-suave: #E6D6B8; --iv-borde: rgba(214, 189, 145, 0.45); --iv-fondo: rgba(255, 255, 255, 0.07); color: #F3EBDD; }
+.con-invitado #iv-confirmar .iv-h { color: #F3EBDD; }
+.con-invitado #iv-confirmar textarea, .con-invitado #iv-confirmar input { color: #F3EBDD; }
+.con-invitado #iv-confirmar textarea::placeholder { color: #E6D6B8; }
+.con-invitado .rsvp-container #iv-confirmar .iv-btn { background: linear-gradient(135deg, #EBDDBD, #D6BD91) !important; color: #3A2218 !important; }
+.con-invitado .rsvp-container #iv-confirmar .iv-alt { background: transparent !important; color: #F3EBDD !important; border: 1px solid rgba(214, 189, 145, 0.7) !important; }
+.con-invitado > .footer { background: #F3EBDD !important; }
+.con-invitado > .footer, .con-invitado > .footer p { color: #5B3324 !important; }
+.con-invitado > .footer h3 { color: #5B3324 !important; }
+.pase { max-width: 40rem; margin: 0 auto; color: #5B4032; }
+.pase p { margin: 0 auto; max-width: 21rem; font-size: 1.15rem; line-height: 1.5; text-wrap: balance; }
+.pase .pase-nombre { margin: 1.2rem 0 0; font-family: 'Pinyon Script', 'Great Vibes', cursive; font-weight: 400; font-size: clamp(2.5rem, 10.5vw, 3.6rem); line-height: 1.12; color: #3A2218; text-wrap: balance; overflow-wrap: anywhere; }
+.pase.nombre-largo .pase-nombre { font-size: clamp(2.2rem, 9vw, 3.2rem); }
+.pase-flor { display: block; width: 250px; height: 44px; object-fit: contain; margin: 0.8rem auto 1.1rem; }
+.pase .pase-num { margin-top: 0.7rem; font-family: 'Bodoni Moda', serif; font-weight: 500; font-size: 3rem; line-height: 1.1; color: #3A2218; font-variant-numeric: lining-nums; }
+.pase .pase-valida { margin-top: 0.5rem; font-size: 1.05rem; font-style: italic; }
+/* En el celular las flores de línea pasan por detrás del nombre: más suaves para que se lea */
+@media (max-width: 768px) { .content > .invitado-section::before { opacity: 0.45 !important; } }
